@@ -75,9 +75,117 @@ h1 {
   background: transparent;
 }
 
+.location-map {
+  position: relative;
+  min-height: 24rem;
+  margin-top: 7rem;
+  overflow: hidden;
+  isolation: isolate;
+  border-top: 1px solid rgba(23, 35, 31, 0.35);
+  background: #d9dfd4;
+}
+
+.location-map__image,
+.location-map__wash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.location-map__image {
+  z-index: -3;
+  pointer-events: none;
+  filter: saturate(0.55) contrast(0.9);
+}
+
+.location-map__wash {
+  z-index: -2;
+  background: linear-gradient(90deg, rgba(243, 240, 232, 0.96) 0%, rgba(243, 240, 232, 0.7) 42%, rgba(243, 240, 232, 0.08) 100%);
+}
+
+.location-map__content {
+  width: min(100%, 24rem);
+  padding: 3.5rem 2rem 4rem;
+}
+
+.location-map .eyebrow {
+  margin-bottom: 1rem;
+}
+
+.location-map h2 {
+  max-width: 8ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 400;
+  line-height: 0.93;
+  letter-spacing: -0.04em;
+}
+
+.location-map__content > p:not(.eyebrow) {
+  margin: 1.5rem 0;
+  color: #4e5c54;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.location-map__link {
+  color: #17231f;
+  font-family: Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-underline-offset: 0.25rem;
+}
+
+.location-map__pin {
+  position: absolute;
+  top: 50%;
+  left: 68%;
+  width: 1.25rem;
+  height: 1.25rem;
+  z-index: -1;
+  border: 0.3rem solid #f3f0e8;
+  border-radius: 50% 50% 50% 0;
+  background: #b14d32;
+  box-shadow: 0 0 0 0.35rem rgba(177, 77, 50, 0.2);
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.location-map__credit {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  margin: 0;
+  color: #4e5c54;
+  font-family: Arial, sans-serif;
+  font-size: 0.625rem;
+}
+
+.location-map__credit a {
+  color: inherit;
+}
+
 @media (max-width: 600px) {
   .shell {
     width: min(100% - 2rem, 72rem);
+  }
+
+  .location-map {
+    margin-top: 5rem;
+  }
+
+  .location-map__content {
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .location-map__wash {
+    background: linear-gradient(90deg, rgba(243, 240, 232, 0.97), rgba(243, 240, 232, 0.65));
+  }
+
+  .location-map__pin {
+    top: 58%;
+    left: 76%;
   }
 
   h1 {

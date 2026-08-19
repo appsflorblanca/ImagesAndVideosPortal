@@ -1,0 +1,30 @@
+---
+const mapUrl =
+  'https://www.openstreetmap.org/export/embed.html?bbox=-0.141%2C51.499%2C-0.105%2C51.516&layer=mapnik&marker=51.507%2C-0.127';
+---
+
+<section class="location-map" aria-labelledby="location-title">
+  <iframe
+    class="location-map__image"
+    src={mapUrl}
+    title="Map showing our location in central London"
+    loading="lazy"
+    aria-hidden="true"
+  ></iframe>
+  <div class="location-map__wash" aria-hidden="true"></div>
+  <div class="location-map__pin" aria-hidden="true"></div>
+  <div class="location-map__content">
+    <p class="eyebrow">Find us</p>
+    <h2 id="location-title">Stories start here.</h2>
+    <p>
+      Visit our central London studio to share a brief, browse recent work, or make something
+      worth remembering.
+    </p>
+    <a class="location-map__link" href="https://www.openstreetmap.org/?mlat=51.507&mlon=-0.127#map=15/51.507/-0.127">
+      Open map <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <p class="location-map__credit">
+    Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors
+  </p>
+</section>
